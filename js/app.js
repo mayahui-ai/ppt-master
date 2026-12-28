@@ -439,6 +439,42 @@
   }
 
   /* ============================================================
+   * 专属模板：一键套用版式、配色与示范大纲
+   * ============================================================ */
+  function renderPresets() {
+    var host = $('#presetGrid');
+    if (!host || !PPT.presets) return;
+    host.innerHTML = '';
+    PPT.presets.forEach(function (p) {
+      var b = el('button', 'preset-card' + (state.activePreset === p.id ? ' on' : ''));
+      var top = el('span', 'pc-top');
+      top.appendChild(el('span', 'pc-icon', p.icon || '◈'));
+      top.appendChild(document.createTextNode(p.name));
+      b.appendChild(top);
+      b.appendChild(el('span', 'pc-desc', p.desc || ''));
+      b.title = p.name + '：' + (p.desc || '');
+      b.onclick = function () { applyPresetToApp(p.id); };
+      host.appendChild(b);
+    });
+  }
+
+  function applyPresetToApp(id) {
+    var cur = (state.deck && state.deck.theme) || 'ocean';
+    var r = PPT.applyPreset ? PPT.applyPreset(id, cur) : null;
+    if (!r) return;
+    state.activePreset = id;
+    state.input = r.input;
+    state.deck = r.deck;
+    state.current = 0;
+    syncFormFromState();
+    renderPresets();
+    renderThemes();
+    rebuild();
+    tip('已套用「' + r.preset.name + '」专属模板，共 ' + r.deck.slides.length + ' 页；可改左侧主题与大纲，或右侧逐页改字后导出。', 'ok');
+    toast('已载入「' + r.preset.name + '」模板 · ' + r.deck.slides.length + ' 页', 'ok');
+  }
+
+  /* ============================================================
    * 主题选择
    * ============================================================ */
   function renderThemes() {
@@ -735,6 +771,7 @@
     bind();
     syncViewSeg();
     updateZoomLabel();
+    renderPresets();
     renderThemes();
     rebuild();
 
