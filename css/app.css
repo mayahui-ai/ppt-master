@@ -225,6 +225,26 @@ table.syntax td:first-child{width:150px;color:var(--text)}
 ::-webkit-scrollbar-thumb:hover{background:#37455f;background-clip:content-box}
 ::-webkit-scrollbar-track{background:transparent}
 
+/* ---------------- 专属模板快捷区 ---------------- */
+.preset-box{
+  background:linear-gradient(135deg,rgba(59,130,246,.10),rgba(139,92,246,.06));
+  border:1px solid var(--line);border-radius:var(--radius-lg);padding:11px 11px 12px
+}
+.preset-head{display:flex;align-items:baseline;gap:8px;margin-bottom:9px}
+.preset-head b{font-size:13px;color:var(--text)}
+.preset-head span{font-size:11px;color:var(--muted)}
+.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.preset-card{
+  display:flex;flex-direction:column;gap:2px;text-align:left;padding:8px 9px;
+  background:var(--panel-2);border:1px solid var(--line);border-radius:9px;
+  transition:border-color .15s,transform .12s,background .15s
+}
+.preset-card:hover{border-color:var(--accent);background:var(--panel-3);transform:translateY(-1px)}
+.preset-card.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(59,130,246,.18);background:var(--panel-3)}
+.preset-card .pc-top{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--text)}
+.preset-card .pc-icon{font-size:14px;line-height:1}
+.preset-card .pc-desc{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 /* 窄屏 */
 @media (max-width:1180px){
   .main{grid-template-columns:300px minmax(0,1fr)}
